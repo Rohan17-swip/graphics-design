@@ -1,0 +1,28 @@
+from datetime import date
+
+print("=" * 25)
+print("🎂      SMART AGE CALCULATOR      🎂")
+print("=" * 25)
+
+name = input("👤 Enter your name: ")
+
+birth_year = int(input("📅 Birth Year (YYYY): "))
+birth_month = int(input("📅 Birth Month (1-12): "))
+birth_day = int(input("📅 Birth Day (1-31): "))
+
+birth_date = date(birth_year, birth_month, birth_day)
+today = date.today()
+
+age = today.year - birth_date.year
+if (today.month, today.day) < (birth_date.month, birth_date.day):
+    age -= 1
+
+days_lived = (today - birth_date).days
+
+print("\n" + "=" * 45)
+print("            RESULT")
+print("=" * 45)
+print(f"Name        : {name}")
+print(f"Age         : {age} years")
+print(f"Days Lived  : {days_lived} days")
+print("=" * 45)
